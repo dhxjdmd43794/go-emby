@@ -60,10 +60,23 @@ docker compose up -d
 
 仅在需要自定义端口、数据库密码或授权码时填写 `.env`（可选）：
 
+### 可选：下载 .env 示例
+
+默认安装不需要 `.env`；仅在需要自定义以下参数时，下载示例并保存为与 `compose.yaml` 同目录的 `.env`，再取消需要的注释：
+
+- 下载链接：[`https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/.env.example`](https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/.env.example)
+
+```bash
+curl -fLO https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/.env.example
+cp .env.example .env
+```
+
+不要把含真实密码或授权码的 `.env` 上传或提交到 Git。
+
 | 配置 | 说明 | 默认值 |
 | --- | --- | --- |
 | `HTTP_PORT` | Web 访问端口 | `8097` |
-| `POSTGRES_PASSWORD` | 自定义数据库密码（留空则首次自动生成并保存在 `bootstrap` 卷） | 空 |
+| `POSTGRES_PASSWORD` | 自定义数据库密码（留空则首次自动生成并保存在 `bootstrap` 卷；已有数据库不要改此项来尝试重置密码） | 空 |
 | `LICENSE_KEY` | 付费模式填写授权码；免费模式留空即可 | 空 |
 
 ### 媒体目录挂载
