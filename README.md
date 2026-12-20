@@ -41,7 +41,7 @@
 
 ## Docker Compose 部署（官方预构建镜像）
 
-只需一个 `compose.yaml` 即可安装，无需编写 `.env`：
+只需一个 `compose.yaml` 即可安装，无需编写 `.env`，没有必填项：
 
 ```bash
 mkdir -p ~/go-emby && cd ~/go-emby
@@ -49,15 +49,33 @@ curl -fLO https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/compose.ya
 docker compose up -d
 ```
 
-默认 GHCR `latest`、Bridge 网络、8097 端口、Asia/Shanghai、应用 root（0:0）。启动顺序为 PostgreSQL Healthy → `schema-prepare --prepare-schema` 成功 → go-emby。Schema 失败时应用不会启动，没有 `data-init` 或自动数据搬迁。
+服务仅包含 `postgres` 和 `go-emby` 两个容器；`postgres` 不向宿主机发布端口。首次空库且未配置 `POSTGRES_PASSWORD` 时，数据库容器会自动生成随机密码并持久化到 `bootstrap` 卷，重建容器沿用原密码（不要删除 `bootstrap` 或 `postgres-data` 卷，不要执行 `docker compose down -v`）。Go-Emby 正常启动时会在镜像内自动完成空库 schema 准备，无需额外初始化容器。
 
-访问 `http://服务器IP:8097`，用户名 `admin`。首次安装随机生成独立的数据库和管理员密码，没有公开固定密码；管理员密码通过以下命令读取，请妥善保管：
+访问 `http://服务器IP:8097`：
 
-```bash
-docker compose exec go-emby cat /app/data/initial-admin-password
-```
+- 默认登录账号：`admin`
+- 默认登录密码：`password`
 
-需要自行指定首次管理员密码时，可使用可选的 `.env` 设置 `ADMIN_PASSWORD`；该值仅在空用户库首次初始化时生效，不会重置已有账号密码。数据库密码保存在独立的 `bootstrap` 卷中，仅以只读方式提供给应用和 Schema 服务；应用数据与 PostgreSQL 使用独立持久化卷。不要删除这些卷。媒体默认使用可读写的 `media` 卷。要读取宿主机已有的影视文件，可直接将 `compose.yaml` 中的 `- ${MEDIA_PATH:-media}:/media:rw` 改成 `- /你的影视目录:/media:rw`；如有多个媒体目录，再添加挂载并配置 `MEDIA_ROOTS`。
+首次登录后可直接使用，不强制改密；**在公网使用前，请务必在后台自行修改默认管理员密码**。
+
+仅在需要自定义端口、数据库密码或授权码时填写 `.env`（可选）：
+
+| 配置 | 说明 | 默认值 |
+| --- | --- | --- |
+| `HTTP_PORT` | Web 访问端口 | `8097` |
+| `POSTGRES_PASSWORD` | 自定义数据库密码（留空则首次自动生成并保存在 `bootstrap` 卷） | 空 |
+| `LICENSE_KEY` | 付费模式填写授权码；免费模式留空即可 | 空 |
+
+### 媒体目录挂载
+
+媒体挂载默认为读写（`:rw`）：
+
+- 普通目录挂载在 `/media` 下（例如 `./media:/media:rw` 或 `/你的剧集目录:/media/tv:rw`）无需额外配置。
+- 使用 CloudDrive2 等挂载到 `/mnt/cd2` 时，请同时取消 `compose.yaml` 中 `MEDIA_ROOTS: "/media:/mnt/cd2"` 和 `/你的CD2挂载点:/mnt/cd2:rw` 的注释，并确保容器内路径与 STRM 文件中的路径一致。
+
+### 老用户说明
+
+老用户可继续使用原 Compose 文件，账号、密码、数据库和卷不会被迁移或重置。
 
 ## 从源码构建（MIT 开源版）
 
@@ -75,18 +93,6 @@ docker compose -f compose.source.yaml up -d --build
 进阶用户可选用 `.env` 自定义配置；不使用 `.env` 也可以正常安装官方预构建镜像。完整环境变量说明：
 
 [ENV_GUIDE.md](ENV_GUIDE.md)
-
-常用配置：
-
-| 配置 | 说明 | 默认值 |
-| --- | --- | --- |
-| `HTTP_PORT` | Web 访问端口 | `8097` |
-| `IMAGE_TAG` | Docker 镜像标签（官方预构建镜像） | `latest` |
-| `PUID` / `PGID` | 容器运行 UID/GID | `0/0` |
-| `MEDIA_PATH` | 宿主机媒体目录或卷 | `media` 卷 |
-| `APP_DATA_PATH` / `APP_BACKUP_PATH` | 应用数据与备份目录或卷 | `app-data` / `app-backups` 卷 |
-| `POSTGRES_DATA_PATH` | PostgreSQL 数据目录或卷（官方预构建镜像） | `postgres-data` 卷 |
-| `MEDIA_ROOTS` | 容器内允许访问的媒体根目录 | `/media` |
 
 ## 开源与授权
 
