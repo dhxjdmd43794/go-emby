@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 20
   go-emby:
-    image: ghcr.io/dhxjdmd43794/go-emby:2026.12.20-100000
+    image: ghcr.io/dhxjdmd43794/go-emby:latest
     restart: unless-stopped
     depends_on:
       postgres: {condition: service_healthy}
