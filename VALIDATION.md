@@ -1,3 +1,8 @@
-# Historical documentation removed
+# 公开源码版验证
 
-See the current public source edition documentation on the default branch.
+本页只说明 MIT 源码版的验证方式，不把其他构建或历史部署的测试结果视为当前版本的结果。
+
+- 按 [README](README.md#从源码构建mit-开源版) 使用 `compose.source.yaml` 独立构建。不要复用生产数据库或数据卷进行验证。
+- 仓库的 [Source CI 工作流](.github/workflows/publish.yml) 使用独立 PostgreSQL，构建文件管理前端并运行 Go 测试。以相应提交的 CI 记录为准。
+- 手工验收建议覆盖：管理员登录、首轮扫描和增量刷新、重启后的扫描恢复、媒体浏览与封面、文件管理，以及客户端直连播放。
+- 使用测试媒体和测试账号。分享日志前，移除令牌、账号、内部路径和带签名的地址。
