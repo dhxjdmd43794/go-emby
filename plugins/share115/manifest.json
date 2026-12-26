@@ -1,0 +1,9 @@
+{
+  "id": "share_115",
+  "name": "115 网盘共享资源",
+  "version": "2.1.0",
+  "category": "cloud_share",
+  "description": "浏览共享广场、加入好友共享媒体库、查看五大排行榜，并在详情多版本与虚拟库中零 Cookie 秒传互播。",
+  "download_url": "https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/plugins/share115/go-emby-plugin-share115.zip",
+  "min_go_emby_version": "2026.12"
+}
