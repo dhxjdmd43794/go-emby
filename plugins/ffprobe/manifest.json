@@ -1,9 +1,0 @@
-{
-  "id": "ffprobe_probe",
-  "name": "ffprobe 媒体提取",
-  "version": "1.0.0",
-  "category": "media_enhance",
-  "description": "按需下载静态 ffprobe 二进制至数据目录，支持优先替换或兜底补全原生 Go 媒体提取（精准识别杜比视界、HDR10+、Atmos/DTS:X、章节与字幕轨），卸载时自动清理二进制，主镜像零占用。",
-  "download_url": "https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/plugins/ffprobe/go-emby-plugin-ffprobe.zip",
-  "min_go_emby_version": "2026.12"
-}

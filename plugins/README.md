@@ -2,19 +2,14 @@
 
 本目录收录可供 Go-Emby「插件中心」通过 **远程下载** 或 **本地上传** 一键安装的标准 `.zip` 扩展插件包。
 
+> 说明：`ffprobe 媒体提取`（`ffprobe_probe`）已正式升级为 Go-Emby **官方内置可选插件**（主镜像保持纯净不预装，在后台插件中心直接一键安装启用），不再需要从此目录远程下载 `.zip` 扩展包。
+
 ## 插件列表
 
-| 插件名称 | 插件 ID | 版本 | 说明 | 下载直链 |
-| :--- | :--- | :--- | :--- | :--- |
-| ffprobe 媒体提取 | `ffprobe_probe` | `1.0.0` | 按需下载对应架构静态 ffprobe（`linux/arm64` / `linux/amd64`）并校验 SHA256，支持优先替换或兜底补全原生 Go 媒体提取（杜比视界 / HDR10+ / Atmos / DTS:X / 章节 / 字幕），卸载彻底删二进制，主镜像零占用 | [go-emby-plugin-ffprobe.zip](https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/plugins/ffprobe/go-emby-plugin-ffprobe.zip) |
+当前暂无需要手动远程下载的独立 `.zip` 扩展插件；后续新增的社区或官方扩展 `.zip` 包将在此统一索引。
 
 ## 安装方式
 
 1. 打开 Go-Emby 管理后台 → **插件中心**；
-2. 点击右上角 **远程下载**，粘贴以下地址并点击「检测 → 确认安装」：
-   - **ffprobe 媒体提取**：
-     - 插件包直链：`https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/plugins/ffprobe/go-emby-plugin-ffprobe.zip`
-     - 远程清单：`https://raw.githubusercontent.com/dhxjdmd43794/go-emby/main/plugins/ffprobe/manifest.json`
-3. 或手动下载 `.zip` 文件后点击 **本地上传** 安装。
-
-> 安全提示：本仓库插件包均已脱敏打包，不含任何个人凭据、密钥、私密配置或第三方站点地址。`ffprobe` 插件包仅含清单与前端扩展脚本，静态二进制在安装时由服务端按架构直连下载并校验 SHA256，卸载时自动彻底清除。
+2. 内置插件（含 `ffprobe 媒体提取`）可直接点击卡片一键安装、启用或卸载；
+3. 第三方或自定义 `.zip` 插件可通过右上角 **本地上传** 或 **远程下载** 安装。
